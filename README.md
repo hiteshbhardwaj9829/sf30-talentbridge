@@ -30,3 +30,14 @@ Built today:
 The Roll-Up Summary option was missing on Account when I tried to count its Job Openings. The reason is that Client is a Lookup, and roll-ups only work on Master-Detail relationships. Application is Master-Detail to Job Opening, so the roll-up works there.
 
 Takeaway: Lookup vs Master-Detail is a design decision, not a detail. It decides what you can roll up, and what gets deleted along with the parent.
+
+Day 4/30 — Rules That Protect the Data
+
+Built today:
+🔹 Validation rule on Candidate: Total Experience cannot be negative, with the error shown on the field
+🔹 Validation rule on Application: new applications are blocked when the job is Closed (Sneha on Java Lead was rejected as expected ✅)
+🔹 Formula field Meets Experience on Application, comparing the candidate's experience with the job's minimum, using cross-object fields
+
+My first test of the closed-job rule passed when it should have failed. The cause was a mismatch in the Status value I was checking. Fixed it by matching the picklist value exactly.]
+
+Takeaway: Use ISNEW() in the closed-job rule. Without it, closing a job would make every existing application on it fail validation on its next edit, so recruiters couldn't even update a candidate's stage.
