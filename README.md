@@ -6,3 +6,27 @@ Day 1/30 — Meet Your Client: TalentBridge
 🔹 Started the public learning log: sf30-talentbridge
 Catch: Two "India Standard Time" entries in the time zone list. Kolkata, not Colombo. Small detail, but it affects every date and time field later.
 Takeaway: Check storage limits on day one. Recruitment data grows fast, and a 5 MB Developer org won't forgive sloppy design.
+
+Day 2/30 — Job Openings
+
+Built today:
+🔹 Custom object Job Opening (Job_Opening__c) with reports, activities and search enabled
+🔹 Fields: Client (Lookup to Account), Status (Open / On Hold / Closed) and Min Experience (years)
+🔹 Three sample openings across Nimbus Software and Orbit Fintech
+🔹 An Open Jobs list view filtered on Status = Open
+
+Client is a Lookup to Account, not free text. That one choice puts each client's openings in its related list and keeps client names consistent, with no typos or duplicates.
+Takeaway: The data model decides what you can report on later. Fields store data, relationships make it useful.
+
+
+Day 3/30 - Candidates and Applications
+
+Built today:
+🔹 Custom objects Candidate and Application
+🔹 Application as a junction object, with Master-Detail links to both Job Opening and Candidate
+🔹 A Roll-Up Summary field, Applicant Count, on Job Opening
+🔹 Sample candidates and applications. QA Engineer now shows 2 applicants
+
+The Roll-Up Summary option was missing on Account when I tried to count its Job Openings. The reason is that Client is a Lookup, and roll-ups only work on Master-Detail relationships. Application is Master-Detail to Job Opening, so the roll-up works there.
+
+Takeaway: Lookup vs Master-Detail is a design decision, not a detail. It decides what you can roll up, and what gets deleted along with the parent.
