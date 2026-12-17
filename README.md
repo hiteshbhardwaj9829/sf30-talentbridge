@@ -41,3 +41,15 @@ Built today:
 My first test of the closed-job rule passed when it should have failed. The cause was a mismatch in the Status value I was checking. Fixed it by matching the picklist value exactly.]
 
 Takeaway: Use ISNEW() in the closed-job rule. Without it, closing a job would make every existing application on it fail validation on its next edit, so recruiters couldn't even update a candidate's stage.
+
+
+Day 5/30 — Recruiters and Hiring Managers
+
+Built today:
+🔹 A Hiring Manager test user on the Standard User profile
+🔹 Stage on Application set to Visible and Read-Only through field-level security
+🔹 Permission set TB Hiring Manager with Read access on Job Opening, Candidate and Application
+🔹 Permission set TB Recruiter with Read, Create and Edit on all three objects, plus Edit access on Stage
+Tested as the user: Logged in as the Hiring Manager. Stage was locked. After assigning TB Recruiter it became editable, then I removed the permission set again.
+Problem I hit: The Login link was missing next to the user. I found Setup > Login Access Policies, which lets administrators log in as any user.
+Takeaway: Keep the profile minimal and grant access through permission sets. It scales better than creating a new profile for every role.
