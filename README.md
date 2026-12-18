@@ -53,3 +53,16 @@ Built today:
 Tested as the user: Logged in as the Hiring Manager. Stage was locked. After assigning TB Recruiter it became editable, then I removed the permission set again.
 Problem I hit: The Login link was missing next to the user. I found Setup > Login Access Policies, which lets administrators log in as any user.
 Takeaway: Keep the profile minimal and grant access through permission sets. It scales better than creating a new profile for every role.
+
+
+Day 6/30 — Interview Reminders with Flow
+
+Built today:
+🔹 Record-triggered Flow Interview Reminder on Application, firing when Stage is updated to Interview
+🔹 Creates a High-priority Task, "Schedule interview", assigned to the job's owner
+🔹 Due date set with a formula resource: today + 2 days
+🔹 Tested by moving Priya's application to Interview ✅
+
+I ran Debug on Arjun's application (Stage: Applied). The entry condition was not met, so the Flow stopped before the Create Records element and no task was created.
+
+Takeaway: The "only when a record is updated to meet the condition" setting prevents duplicates. Saving the record again does not create a second task, because the Stage was already Interview.
