@@ -66,3 +66,20 @@ Built today:
 I ran Debug on Arjun's application (Stage: Applied). The entry condition was not met, so the Flow stopped before the Create Records element and no task was created.
 
 Takeaway: The "only when a record is updated to meet the condition" setting prevents duplicates. Saving the record again does not create a second task, because the Stage was already Interview.
+
+
+Day 7/30 — Import Day: Your First Apex 
+
+Built today:
+🔹 Enabled the Developer Console and ran my first Apex in Execute Anonymous
+🔹 Reproduced the failure: a plain insert saved none of the three candidates
+🔹 Rewrote it with Database.insert(records, false) so good rows save and bad rows are reported
+🔹 Created Applications for the saved candidates. Salesforce Developer's Applicant Count is now 3 ✅
+
+Kiran's row had -1 years of experience and the validation rule blocked it. With a plain insert, one bad row rolled back the whole batch, so Rahul and Anita were lost too. A partial save fixed that, and I added Kiran by hand with the correct 1 year.
+
+1️⃣ What failed: The candidate load, because one row had negative experience.
+2️⃣ Why nothing saved: A standard insert is all-or-nothing. One validation error rolls back the entire transaction.
+3️⃣ What I changed: Used a partial save, logged the failed row, created applications only for saved candidates, and corrected Kiran's data manually.
+
+Takeaway: Validation rules protect data in code too, not just in the UI. Plan for bad rows before you load, not after.
