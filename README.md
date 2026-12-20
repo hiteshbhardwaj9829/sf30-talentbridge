@@ -83,3 +83,19 @@ Kiran's row had -1 years of experience and the validation rule blocked it. With 
 3️⃣ What I changed: Used a partial save, logged the failed row, created applications only for saved candidates, and corrected Kiran's data manually.
 
 Takeaway: Validation rules protect data in code too, not just in the UI. Plan for bad rows before you load, not after.
+
+
+Day 8/30 — Duplicate Candidates 
+
+Built today:
+🔹 Created a deliberate duplicate: Priya S, with Priya Sharma's email in capitals
+🔹 Apex class CandidateDuplicates that groups candidates by email using a Map<String, List<Candidate__c>>
+🔹 A second method, duplicateEmails, that returns a Set of emails appearing more than once
+🔹 Ran it on all candidates: Priya's email showed up once in the log ✅
+
+Problem I hit: My first check treated the capitalised email as a different person. Normalising it before grouping fixed it.
+
+🔹 trim() and toLowerCase() make sure spaces and capitals don't hide a match, so "PRIYA@X.COM " and "priya@x.com" become the same key.
+🔹 A Set holds each email only once, so the result is a clean list of duplicated emails, with no repeats even if three records share one.
+
+Takeaway: Pick the right collection for the job. A Map groups, a Set de-duplicates, and a List keeps the order.
