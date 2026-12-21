@@ -99,3 +99,17 @@ Problem I hit: My first check treated the capitalised email as a different perso
 🔹 A Set holds each email only once, so the result is a clean list of duplicated emails, with no repeats even if three records share one.
 
 Takeaway: Pick the right collection for the job. A Map groups, a Set de-duplicates, and a List keeps the order.
+
+Day 9/30 — Questions the Client Asks 
+
+Built today:
+🔹 Open jobs with zero applicants, filtering on the Applicant Count roll-up from Day 3
+🔹 Interview-stage candidates with their job and client, using __r relationships two levels up
+🔹 A parent-to-child subquery: every job with its applications and candidate names
+🔹 Applications per stage, using COUNT and GROUP BY in Apex
+
+The Client column showed [object Object] in the Query Editor. That is only how it displays a field two lookups away. The query was right, and System.debug in Execute Anonymous printed the real name.
+
+Bonus challenge: I wrote a query with Decimal minYears = 2; and Total_Experience__c >= :minYears. Bind variables are safer because the value is treated as data, never as part of the query text, so it blocks SOQL injection.
+
+Takeaway: __r walks up to parents and a subquery walks down to children. Once the relationships are right, one query replaces a spreadsheet.
