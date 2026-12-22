@@ -113,3 +113,19 @@ The Client column showed [object Object] in the Query Editor. That is only how i
 Bonus challenge: I wrote a query with Decimal minYears = 2; and Total_Experience__c >= :minYears. Bind variables are safer because the value is treated as data, never as part of the query text, so it blocks SOQL injection.
 
 Takeaway: __r walks up to parents and a subquery walks down to children. Once the relationships are right, one query replaces a spreadsheet.
+
+
+
+Day 10/30 — The Client Sends the Sheet Again
+
+Built today:
+🔹 Made Candidate Email an External ID
+🔹 Upserted a candidate sheet matched on email: Rahul updated (2 → 2.5 years), Meena created ✅
+🔹 Moved all Applied applications for QA Engineer to Screening with one query, one loop and one update
+🔹 Deleted Meena, found her in the Recycle Bin, and restored her with undelete using ALL ROWS
+
+My query for the deleted record returned nothing. A normal query skips deleted records, so I added ALL ROWS to find Meena.
+
+I recreated Priya S with Priya Sharma's email and ran an upsert. It failed because the email matched more than one record, and Salesforce can't tell which one to update. An external ID only works as a match key when each value points to a single record. I deleted Priya S again afterwards.
+
+Takeaway: Upsert is insert and update in one statement, decided by an external ID. Clean, unique keys come first.
