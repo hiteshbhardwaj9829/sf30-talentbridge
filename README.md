@@ -144,3 +144,20 @@ The report failed with "Too many SOQL queries: 101". The line querying Candidate
 I rewrote it a second way: collect the candidate Ids in a Set, run one query into a Map<Id, Candidate__c>, then loop and read from the Map. I would need this version when there is no relationship to query through, for example in a trigger where Trigger.new only gives me Ids, or when the Ids come from another source and I must look up related records myself.
 
 Takeaway: Bulkification means never putting a query or DML inside a loop. Query once, then loop.
+
+
+
+Day 12/30 — Your First Trigger 
+
+Built today:
+🔹 Handler class ApplicationTriggerHandler with blockDuplicates and closeFilledJobs
+🔹 One trigger, ApplicationTrigger, that only routes to the handler
+🔹 Duplicate check using one query and a Set of candidate and job keys. It also catches two copies inside the same batch
+🔹 Tested in the app: Arjun's second application for QA Engineer was blocked ✅ Priya moved to Hired and Salesforce Developer became Closed ✅
+
+The Day 4 validation rule can only look at the record being saved, so it could not catch duplicates. A trigger can query other records, so the duplicate check moved there, written bulk-safe with no query or DML inside a loop.
+
+🔹 The trigger holds no logic so it stays thin and readable. The handler is reusable, easier to test, and keeps the logic for an object in one place.
+🔹 closeFilledJobs compares with oldMap so it only acts when Stage changes to Hired, not every time an already-hired application is edited.
+
+Takeaway: One trigger per object, logic in a handler, bulk-safe from the start.
