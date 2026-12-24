@@ -129,3 +129,18 @@ My query for the deleted record returned nothing. A normal query skips deleted r
 I recreated Priya S with Priya Sharma's email and ran an upsert. It failed because the email matched more than one record, and Salesforce can't tell which one to update. An external ID only works as a match key when each value points to a single record. I deleted Priya S again afterwards.
 
 Takeaway: Upsert is insert and update in one statement, decided by an external ID. Clean, unique keys come first.
+
+
+Day 11/30 — Hitting the Limits
+
+Built today:
+🔹 Loaded 150 candidates and 150 applications with just three DML statements: no query or insert inside a loop
+🔹 Ran a "previous developer's" report that queried inside a loop and broke it on purpose
+🔹 Fixed it with one relationship query: Candidate__r.Total_Experience__c
+🔹 Used Limits.getQueries() to confirm: 1 query instead of 150
+
+The report failed with "Too many SOQL queries: 101". The line querying Candidate inside the loop ran once per application, so it crossed the limit of 100. Pulling the parent field into the main query fixed it.
+
+I rewrote it a second way: collect the candidate Ids in a Set, run one query into a Map<Id, Candidate__c>, then loop and read from the Map. I would need this version when there is no relationship to query through, for example in a trigger where Trigger.new only gives me Ids, or when the Ids come from another source and I must look up related records myself.
+
+Takeaway: Bulkification means never putting a query or DML inside a loop. Query once, then loop.
