@@ -161,3 +161,17 @@ The Day 4 validation rule can only look at the record being saved, so it could n
 🔹 closeFilledJobs compares with oldMap so it only acts when Stage changes to Hired, not every time an already-hired application is edited.
 
 Takeaway: One trigger per object, logic in a handler, bulk-safe from the start.
+
+Day 13/30 — Prove It Works: Test Classes
+
+Built today:
+🔹 Test class ApplicationTriggerTest with shared test data in @TestSetup
+🔹 One test per rule: a duplicate application is blocked, and hiring closes the job
+🔹 A 200-record bulk test confirming the trigger stays inside governor limits
+🔹 All three tests passed ✅ Coverage on ApplicationTriggerHandler: 79%
+
+The hiring test failed with a "fields being inaccessible on Application" error. Updating the queried record sent the Job Opening field back too, and it can't be changed on a master-detail child. Updating a fresh record with only the Id and Stage fixed it.
+
+I changed 'Hired' to 'Offered' in closeFilledJobs on purpose. hiringClosesTheJob failed, because the job stayed Open when it should have been Closed. The assertion showed Expected: Closed, Actual: Open. I put the code back afterwards.
+
+Takeaway: A test that can fail is worth more than a coverage number. I proved it by breaking the code on purpose.
