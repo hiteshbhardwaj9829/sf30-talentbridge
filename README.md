@@ -198,3 +198,20 @@ Incident note for TalentBridge:
 3️⃣ Prevention: A new 150-record test now fails the build if the logic stops being bulk-safe.
 
 Takeaway: A test with one record proves the code works, not that it scales.
+
+
+Day 15/30 — Each Client Sees Only Its Own Jobs
+
+Built today:
+🔹 Set Job Opening org-wide default to Private. Application follows its parent
+🔹 Created an Apex Sharing Reason, Hiring Manager, and a Hiring Manager lookup on Account
+🔹 Wrote JobSharing, an Apex class that shares each job with its client's hiring manager, bulk-safe with one query and one insert
+🔹 Logged in as the Hiring Manager: only Nimbus jobs are visible ✅
+
+Job_Opening__Share would not compile until the default was Private, because that object only exists for private records. Setting the sharing model first fixed it.
+
+Bonus challenge: I switched with sharing to without sharing and back.
+🔹 with sharing makes the class respect the running user's record access. without sharing ignores sharing and sees every record.
+🔹 Use with sharing by default. Use without sharing only when code must see all records, such as a system-level job, and keep it small and deliberate.
+
+Takeaway: Lock everything down first, then open access back up only where it is needed.
