@@ -175,3 +175,26 @@ The hiring test failed with a "fields being inaccessible on Application" error. 
 I changed 'Hired' to 'Offered' in closeFilledJobs on purpose. hiringClosesTheJob failed, because the job stayed Open when it should have been Closed. The assertion showed Expected: Closed, Actual: Open. I put the code back afterwards.
 
 Takeaway: A test that can fail is worth more than a coverage number. I proved it by breaking the code on purpose.
+
+
+
+Day 14/30 — Break-Fix Lab: The Bulk Hire 
+
+Built today:
+🔹 Reproduced the incident by updating 150 load-test applications to Hired in one transaction
+🔹 Found two problems in the teammate's code and restored the bulk-safe handler
+🔹 Added a test, hiring150AtOnceClosesTheJob, with 150 applications and one bulk update
+🔹 Re-ran the bulk update: it now succeeds ✅
+
+Problem I hit: The error was "Too many SOQL queries: 101". The teammate's code had two flaws:
+1️⃣ A query and an update inside a loop, so it ran once per record and hit the governor limit.
+2️⃣ No check against oldMap, so it acted on every save of an already-Hired application, not only when Stage changed to Hired.
+
+My Day 13 tests still passed because they only hired one record, and one record never reaches a limit.
+
+Incident note for TalentBridge:
+1️⃣ What failed: Bulk hiring of 150 applications threw a governor limit error.
+2️⃣ Root cause: A query and DML inside a loop, plus no check for a real Stage change.
+3️⃣ Prevention: A new 150-record test now fails the build if the logic stops being bulk-safe.
+
+Takeaway: A test with one record proves the code works, not that it scales.
