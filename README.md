@@ -215,3 +215,19 @@ Bonus challenge: I switched with sharing to without sharing and back.
 🔹 Use with sharing by default. Use without sharing only when code must see all records, such as a system-level job, and keep it small and deliberate.
 
 Takeaway: Lock everything down first, then open access back up only where it is needed.
+
+
+Day 16/30 — When Things Go Wrong 
+
+Built today:
+🔹 Custom object Error Log with Source, Severity and Message fields
+🔹 A custom exception, ApplicationException, and a Logger class that saves the type, message and stack trace
+🔹 StageService, which validates the stage and catches failed saves
+🔹 Tested two failures: an unknown stage ("Interviewing") gave a clear message, and a deleted application returned 0 and created an Error Log record ✅
+
+One bad record in moveAll made the whole update fail, so a single deleted application blocked the other valid ones. A plain update is all-or-nothing, so I log the failure and return 0. For production I would switch to Database.update(apps, false) and log only the failed rows.
+
+🔹 Logger is without sharing so the log can be written even when the current user has no access to Error Log records, such as a hiring manager.
+🔹 The log survives because the exception is caught and the method ends normally, so the transaction commits. If I threw the exception again after logging, the whole transaction would roll back and take the log record with it.
+
+Takeaway: Catch only what you can handle, log the details for developers, and show users a clear message.
