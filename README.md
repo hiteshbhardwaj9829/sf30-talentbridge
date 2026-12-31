@@ -231,3 +231,18 @@ One bad record in moveAll made the whole update fail, so a single deleted applic
 🔹 The log survives because the exception is caught and the method ends normally, so the transaction commits. If I threw the exception again after logging, the whole transaction would roll back and take the log record with it.
 
 Takeaway: Catch only what you can handle, log the details for developers, and show users a clear message.
+
+
+Day 17/30 — Settings the Client Can Change 
+
+Built today:
+🔹 Custom Metadata Type Recruiting Setting with Max Active Applications and Stale After Days
+🔹 RecruitingSettings class that reads the Default record, cached, with safe fallback values if the record is missing
+🔹 A bulk-safe limitActiveApplications check in the trigger handler: one aggregate query, no query inside a loop
+🔹 Tested: Arjun was blocked at limit 1, allowed at limit 2, with no code change ✅
+
+Inside one batch, several applications for the same candidate each saw the same database count and all slipped through. I kept a running count in the Map and incremented it per record, so the limit holds within a single insert.
+
+Custom Metadata records are metadata, so they deploy together with the type from a test org to production. Custom Setting data does not travel with a deployment, and a constant in the class needs a code release for every change. Reading metadata with getInstance also does not use up a SOQL query.
+
+Takeaway: A business rule that changes belongs in configuration, with a safe default in code for when the configuration is missing.
