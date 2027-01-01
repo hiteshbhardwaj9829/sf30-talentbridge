@@ -246,3 +246,20 @@ Inside one batch, several applications for the same candidate each saw the same 
 Custom Metadata records are metadata, so they deploy together with the type from a test org to production. Custom Setting data does not travel with a deployment, and a constant in the class needs a code release for every change. Reading metadata with getInstance also does not use up a SOQL query.
 
 Takeaway: A business rule that changes belongs in configuration, with a safe default in code for when the configuration is missing.
+
+
+
+Day 18/30 — Work in the Background 
+
+Built today:
+🔹 Profile Score field on Candidate, scored 0 to 100 on email, phone, experience and whether they have applied
+🔹 CandidateScoringJob, a Queueable that scores candidates in bulk with one query and one update
+🔹 Ran it by hand for all candidates and watched it go from Queued to Completed in Apex Jobs
+🔹 CandidateTrigger (after insert) that enqueues the job for new candidates ✅
+
+The score is only calculated at insert, so it goes stale. A candidate who later gets a phone number or their first application keeps the old score. For now I re-run the job by hand, and the next step would be a scheduled re-score.
+
+🔹 The trigger runs only after insert because the job's own update people would fire an after-update trigger, which would enqueue the job again, and it would loop until Salesforce stopped it with a limit error.
+🔹 I wrote a test that enqueues the job between Test.startTest() and Test.stopTest(), then asserts the score. The job only runs at stopTest, so the assertion has to come after it.
+
+Takeaway: Move slow or growing work out of the user's transaction. Queueable takes objects, returns a job Id you can monitor, and can chain.
